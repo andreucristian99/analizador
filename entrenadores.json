@@ -10,5 +10,11 @@
   "nombre": "Alejandro",
   "sal": "31a42f04137da9391414dd16",
   "clave": "6a0a1e1700abe27639f60ec1f128939607b48295b226efb81dd1677cba38e68c"
+ },
+ {
+  "id": "brian",
+  "nombre": "Brian",
+  "sal": "63971c09a701e1d30da7f9f9",
+  "clave": "a9ce88048317536463dfd9fcf2652d1600c407eef1be5d8c1d578786c51e5888"
  }
 ]
