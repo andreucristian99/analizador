@@ -34,9 +34,10 @@ svg{display:block;width:100%;height:190px;touch-action:pan-y;cursor:pointer}
 label.f{display:grid;gap:4px;font-size:14px;color:var(--mut);flex:1 1 110px}label.f input{width:100%;font-size:16px}
 .bar{display:grid;grid-template-columns:5.5em 1fr 4em;gap:10px;align-items:center;margin-top:8px;font-size:15px}
 .bar i{display:block;height:20px;border-radius:4px;background:#555}.bar.top i{background:var(--or)}.bar b{text-align:right}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px;max-width:640px}
-#home{display:grid;gap:28px;max-width:980px}#home h2{font-size:clamp(34px,6vw,52px);margin:0}#home h3{font-size:18px;margin:0 0 4px}.cards{display:grid;gap:12px}@media(min-width:760px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cards button{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;text-align:left;justify-content:start;align-content:start;padding:18px;border-radius:14px;font-weight:400;color:var(--mut);line-height:1.45}.cards svg{width:56px;height:56px;grid-row:span 2;cursor:pointer}.cards b{font-size:19px;color:#fff;align-self:end}@media(min-width:760px){.cards button{grid-template-columns:1fr}.cards svg{grid-row:auto;margin-bottom:6px}}.cards button:hover{border-color:var(--or)}
+nav{display:flex;gap:16px;align-items:center;margin-bottom:18px}nav[hidden]{display:none}nav h2{margin:0;font-size:30px}
+#home{display:grid;gap:28px;max-width:980px}#home h2{font-size:clamp(34px,6vw,52px);margin:0}#home h3{font-size:18px;margin:0 0 4px}.cards{display:grid;gap:12px}@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cards button{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;text-align:left;justify-content:start;align-content:start;padding:18px;border-radius:14px;font-weight:400;color:var(--mut);line-height:1.45}.cards svg{width:56px;height:56px;grid-row:span 2;cursor:pointer}.cards b{font-size:19px;color:#fff;align-self:end}
+.cmp{display:grid;gap:14px}.cmp:fullscreen{background:#000;padding:14px 20px;overflow:auto;align-content:start}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.slot{display:grid;gap:8px;align-content:start}.slot input[type=text]{width:100%;font-size:16px;text-align:center}.slot .stage{min-height:160px}.slot canvas{max-height:62vh}.slot .btn{width:100%}.slot .ov{background:#0b0b0b}@media(max-width:600px){#p4 table{font-size:13px}}.cards button:hover{border-color:var(--or)}
 .gl{display:grid;gap:18px}.gl ol{padding-left:1.3em}.gl dl{margin:0;display:grid;gap:14px}.gl dt{font-weight:600}.gl dd{margin:0;color:var(--mut)}nav button{min-height:50px;font-size:clamp(14px,3.9vw,17px);padding:0 4px}
 .bd{display:grid;gap:14px}.bd:fullscreen{background:#000;padding:14px 20px;overflow:auto;align-content:start}.bd .row{margin:0}
 @media(min-width:760px){.bd{grid-template-columns:210px minmax(0,1fr);align-items:start}.bd .wide{grid-column:1/-1}#bt{display:grid;grid-template-columns:1fr 1fr}}
@@ -60,16 +61,18 @@ body.cli .pro{display:none!important}
 <form id="gate" hidden><h1>Analizador de ejercicios</h1><p>Escribe tu PIN de entrenador</p><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="PIN"><button class="pri">Entrar</button><p id="ge" role="alert" style="min-height:1.5em"></p></form>
 <main id="app" hidden>
 <header><h1>Analizador de ejercicios</h1><div id="who"><span id="wn"></span><button id="bye">Salir</button></div></header>
-<nav aria-label="Apartados" id="nav" hidden><button id="t0">Inicio</button><button id="t1" aria-pressed="true">Ejercicio</button><button id="t2" aria-pressed="false">Máquina</button><button id="t3" aria-pressed="false">Pizarra</button></nav>
+<nav aria-label="Apartado" id="nav" hidden><button id="t0">← Inicio</button><h2 id="tt"></h2></nav>
 <section id="home"><div><h2 id="hi">Bienvenido, entrenador</h2><p class="msg">¿Qué quieres hacer?</p></div>
 <div class="cards">
 <button data-go="1"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M14 10 42 25 24 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 25H42" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="25" r="5" fill="#ff8a3d"/></svg><b>Feedback de un ejercicio</b><span>Sube un clip y mira dónde trabaja más el músculo.</span></button>
 <button data-go="2"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 50V32L40 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="18" r="11" fill="none" stroke="#ff8a3d" stroke-width="5"/><circle cx="10" cy="32" r="4" fill="#fff"/></svg><b>Analizar una máquina</b><span>Descubre en qué parte del recorrido pesa más.</span></button>
-<button data-go="3"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 48q10-14 18-6t20-8" fill="none" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/><path d="m20 34 4-10L42 6l7 7-18 18z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><b>Pizarra</b><span>Dibuja sobre el clip o la foto de un cliente.</span></button></div>
+<button data-go="3"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 48q10-14 18-6t20-8" fill="none" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/><path d="m20 34 4-10L42 6l7 7-18 18z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><b>Pizarra</b><span>Dibuja sobre el clip o la foto de un cliente.</span></button>
+<button data-go="4"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="10" width="20" height="36" rx="4" fill="none" stroke="#fff" stroke-width="4"/><rect x="31" y="10" width="20" height="36" rx="4" fill="none" stroke="#ff8a3d" stroke-width="4"/></svg><b>Comparar sesiones</b><span>Dos clips lado a lado, a la vez, para ver qué cambió.</span></button></div>
 <div class="gl"><div><h2 style="font-size:28px;margin-bottom:8px">Cómo funciona</h2>
 <details><summary>Feedback de un ejercicio</summary><div><ol><li>Elige el ejercicio y sube un clip. Con 3 repeticiones basta y se analizan hasta 35 segundos.</li><li>Dale a Reproducir y mira la línea naranja. Cuando se alarga, el músculo trabaja más. El muñeco te enseña cuánto se estira.</li><li>Activa Modo cliente para enseñarlo sin números, o Dibujar encima para llevarlo a la pizarra.</li></ol></div></details>
 <details><summary>Analizar una máquina</summary><div><ol><li>Elige el tipo de máquina.</li><li>Sube un clip y coloca los puntos que te pide. Si es de placas con polea, apunta lo que marca una báscula.</li><li>Mira la curva: donde está más alta, más pesa.</li></ol></div></details>
-<details><summary>Pizarra</summary><div><ol><li>Sube vídeos o fotos, varios a la vez si quieres.</li><li>Dibuja en pausa o mientras avanza: lápiz, marcador, flechas, círculos y texto.</li><li>Captura fotogramas y guárdalos juntos en una imagen para tu cliente.</li></ol></div></details></div>
+<details><summary>Pizarra</summary><div><ol><li>Sube vídeos o fotos, varios a la vez si quieres.</li><li>Dibuja en pausa o mientras avanza: lápiz, marcador, flechas, círculos y texto.</li><li>Captura fotogramas y guárdalos juntos en una imagen para tu cliente.</li></ol></div></details>
+<details><summary>Comparar sesiones</summary><div><ol><li>Elige el ejercicio y sube dos clips, por ejemplo el de hace un mes y el de hoy.</li><li>Dale a Reproducir. Van sincronizados repetición a repetición, aunque uno sea más lento.</li><li>Debajo sale qué cambió: profundidad, estiramiento y ritmo.</li></ol></div></details></div>
 <div><h2 style="font-size:28px;margin-bottom:12px">Glosario</h2><dl>
 <div><dt>Brazo de momento</dt><dd>La distancia en horizontal entre la articulación y la línea vertical que pasa por la carga. Más distancia, más trabaja el músculo con los mismos kilos.</dd></div>
 <div><dt>Demanda</dt><dd>Cuánto le exige la carga al músculo en cada punto del recorrido.</dd></div>
@@ -127,6 +130,13 @@ body.cli .pro{display:none!important}
 <p class="mut" id="bs" role="status" style="margin-top:8px"></p></div>
 <div class="wide" id="bi" aria-label="Vídeos y fotogramas"></div>
 <p class="wide mut">Puedes dibujar en pausa o mientras el vídeo avanza. Atajos: espacio reproduce, flechas izquierda y derecha pasan de fotograma, F captura, Ctrl+Z deshace. Los dibujos se pierden al cerrar la página: guarda la imagen antes.</p>
+</div>
+<div class="cmp" id="p4" hidden>
+<div class="row" style="margin:0"><div style="flex:1 1 200px;max-width:380px"><select id="cex" aria-label="Ejercicio de los dos clips"></select></div><button id="cfs">Pantalla completa</button></div>
+<div class="two"><div class="slot"><input type="text" id="cn0" value="Antes" maxlength="24" aria-label="Nombre del clip 1"><div class="stage"><video id="cv0" muted playsinline preload="auto"></video><canvas id="cc0" width="720" height="900" role="img" aria-label="Clip 1"></canvas><div class="ov" id="ce0"><p class="mut">Sin clip</p></div></div><label class="btn">Subir clip<input class="vh" id="cf0" type="file" accept="video/*"></label></div><div class="slot"><input type="text" id="cn1" value="Ahora" maxlength="24" aria-label="Nombre del clip 2"><div class="stage"><video id="cv1" muted playsinline preload="auto"></video><canvas id="cc1" width="720" height="900" role="img" aria-label="Clip 2"></canvas><div class="ov" id="ce1"><p class="mut">Sin clip</p></div></div><label class="btn">Subir clip<input class="vh" id="cf1" type="file" accept="video/*"></label></div></div>
+<div id="cbar" hidden><input type="range" id="cq" min="0" max="1" step="0.001" value="0" aria-label="Posición de los dos clips"><div class="row" style="margin:0"><button id="cp" class="pri">Reproducir</button><button id="csp">Velocidad 0.5×</button></div></div>
+<div class="row" style="margin:0"><p class="mut" id="cst" role="status"></p><button id="ccx" hidden>Cancelar</button></div>
+<div id="cres" hidden><h2>Qué cambió</h2><p class="msg" id="cms" style="margin-bottom:12px"></p><table><thead><tr><th></th><th id="ch0"></th><th id="ch1"></th><th>Diferencia</th></tr></thead><tbody id="ctb"></tbody></table><p class="mut" id="cwn" style="margin-top:10px"></p></div>
 </div>
 </main>
 <script src="pose/pose.js"></script>
@@ -256,14 +266,15 @@ function panel(){document.body.classList.remove('nod');
  chart();draw()}
 function refresh(){if(!raw)return;D=compute();if(D)panel()}
 const go=t=>{v.pause();v.currentTime=clamp(t,0,(v.duration||1)-.02)};
-const wait=(ev,ms=8000)=>new Promise((r,j)=>{const k=setTimeout(()=>{off();j(Error('tiempo'))},ms),ok=()=>{off();r()},er=()=>{off();j(Error('video'))},off=()=>{clearTimeout(k);v.removeEventListener(ev,ok);v.removeEventListener('error',er)};v.addEventListener(ev,ok);v.addEventListener('error',er)});
+const wait=(ev,ms=8000,vv=v)=>new Promise((r,j)=>{const k=setTimeout(()=>{off();j(Error('tiempo'))},ms),ok=()=>{off();r()},er=()=>{off();j(Error('video'))},off=()=>{clearTimeout(k);vv.removeEventListener(ev,ok);vv.removeEventListener('error',er)};vv.addEventListener(ev,ok);vv.addEventListener('error',er)});
 const fit=()=>{const m=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*m);c.height=Math.round(v.videoHeight*m)};
 async function load(src){const p=wait('loadeddata',30000);v.src=src;v.load();v.play().then(()=>v.pause()).catch(()=>{});await p;v.pause();fit()}
-async function detect(){
+async function detect(vv=v,g2=g,c2=c,prog=p=>{$('pr').value=p;$('ovt').textContent='Analizando… '+Math.round(p*100)+' %'}){
  if(!pose){pose=new Pose({locateFile:f=>new URL('pose/'+f,document.baseURI).href});pose.setOptions({modelComplexity:1,smoothLandmarks:false,minDetectionConfidence:.5,minTrackingConfidence:.5});pose.onResults(r=>res=r)}
- const k=document.createElement('canvas'),m=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight));k.width=Math.round(v.videoWidth*m);k.height=Math.round(v.videoHeight*m);const x=k.getContext('2d'),out=[],T=Math.min(v.duration,35);
- for(let t=0.02;t<T-.05;t+=1/FPS){if(cancel)throw Error('cancel');const p=wait('seeked');v.currentTime=t;await p;x.drawImage(v,0,0,k.width,k.height);g.drawImage(v,0,0,c.width,c.height);res=null;await pose.send({image:k});
-  const q=a=>a?a.slice(0,33).map(p=>[p.x,p.y,p.z,p.visibility??1].map(n=>+n.toFixed(4))):null;out.push({t:+t.toFixed(3),l:q(res?.poseLandmarks),w:q(res?.poseWorldLandmarks)});$('pr').value=t/T;$('ovt').textContent='Analizando… '+Math.round(t/T*100)+' %'}
+ pose.reset();
+ const k=document.createElement('canvas'),m=Math.min(1,720/Math.max(vv.videoWidth,vv.videoHeight));k.width=Math.round(vv.videoWidth*m);k.height=Math.round(vv.videoHeight*m);const x=k.getContext('2d'),out=[],T=Math.min(vv.duration,35);
+ for(let t=0.02;t<T-.05;t+=1/FPS){if(cancel)throw Error('cancel');const p=wait('seeked',8000,vv);vv.currentTime=t;await p;x.drawImage(vv,0,0,k.width,k.height);g2.drawImage(vv,0,0,c2.width,c2.height);res=null;await pose.send({image:k});
+  const q=a=>a?a.slice(0,33).map(p=>[p.x,p.y,p.z,p.visibility??1].map(n=>+n.toFixed(4))):null;out.push({t:+t.toFixed(3),l:q(res?.poseLandmarks),w:q(res?.poseWorldLandmarks)});prog(t/T)}
  return out}
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||busy)return;busy=true;cancel=false;v.pause();$('ov').hidden=false;$('can').hidden=false;$('pr').value=0;$('ovt').textContent='Preparando el clip…';$('st').textContent='';
  const old={src:v.src,raw,sub:$('sub').textContent},nu=URL.createObjectURL(f);D=null;let step='video';
@@ -417,10 +428,50 @@ addEventListener('keydown',e=>{if(!bon||/^(INPUT|SELECT|TEXTAREA)$/.test(e.targe
 setT('pen');setC(col);
 function bstart(){if(bopen)return;bopen=true;$('bvid').hidden=$('bcap').hidden=true;say3('Sube un vídeo o una foto para empezar.')}
 $('todraw').onclick=async()=>{if(!D)return;v.pause();draw();const i=addImg(c,c.width,c.height);bopen=true;tab(3);await open3(i);say3('Fotograma del análisis listo para dibujar.')};
-const HS=['inicio','ejercicio','maquina','pizarra'],hn=()=>Math.max(0,HS.indexOf(location.hash.slice(1)));
-const tab=(n,hist=true)=>{if(hist&&hn()!==n)try{history.pushState(null,'','#'+HS[n])}catch{}$('home').hidden=n!==0;$('nav').hidden=n===0;scrollTo(0,0);v.pause();$('mv').pause();$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('p3').hidden=n!==3;$('t3').setAttribute('aria-pressed',n===3);bon=n===3;if(!bon)bv.pause();$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);if(n===3)bstart();else if(n===2)mach();else if(n===1&&D)panel()};
+// ---------- Comparar sesiones
+const CP=[0,1].map(i=>({v:$('cv'+i),c:$('cc'+i),x:$('cc'+i).getContext('2d'),raw:null,D:null,url:null,K:[]}));let cex='rdl',cN=0,cspd=.5,con=false;
+$('cex').innerHTML=$('ex').innerHTML;
+// Usa el mismo cálculo que Ejercicio con los datos de otro clip
+const withD=(o,f)=>{const k=[raw,ex,joint,D];raw=o.raw;ex=cex;joint=EX[cex].J[0];D=o.D;try{return f()}finally{[raw,ex,joint,D]=k}};
+const lerpK=(t,A,B)=>{let i=0;while(i<A.length-2&&t>=A[i+1])i++;const w=A[i+1]-A[i],s=w>.001?(B[i+1]-B[i])/w:0;return[B[i]+clamp(t-A[i],0,w)*s,s]};
+function cdraw(o){const{c:k,x,v:w}=o,W=k.width,H=k.height;if(w.readyState>=2)x.drawImage(w,0,0,W,H);if(!o.D)return;withD(o,()=>{const r=at(w.currentTime),P=j=>[r.l[j][0]*W,r.l[j][1]*H],z=D.o,u=W/720,E=EX[ex],hip=P(23+z),sh=P(11+z),J=joint==='elb'?P(13+z):hip,B=E.load==='back'?sh:[0,1].map(q=>(P(17+z)[q]+P(19+z)[q])/2);
+ const ln=(p,c,l,d=[])=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.strokeStyle=c;x.lineWidth=l*u;x.setLineDash(d.map(n=>n*u));x.lineCap=x.lineJoin='round';x.stroke();x.setLineDash([])};
+ for(const s of[[sh,hip,P(25+z),P(27+z)],[sh,P(13+z),P(15+z)]]){ln(s,'#0009',11);ln(s,'#fff',6)}ln([[B[0],Math.min(J[1],B[1])-50*u],[B[0],Math.max(J[1],B[1])+40*u]],'#fffc',3,[10,10]);ln([J,[B[0],J[1]]],'#000a',18);ln([J,[B[0],J[1]]],'#ff8a3d',12);x.beginPath();x.arc(...J,14*u,0,7);x.fillStyle='#ff8a3d';x.fill()})}
+const cboth=()=>{CP.forEach(cdraw);const K=CP[0].K;if(cN)$('cq').value=clamp((CP[0].v.currentTime-K[0])/(K.at(-1)-K[0]),0,1)};
+CP.forEach(o=>o.v.onseeked=()=>{if(con&&!o.work)cboth()});
+function cset(p){const K=CP[0].K,t=K[0]+p*(K.at(-1)-K[0]);cpause();CP[0].v.currentTime=t;CP[1].v.currentTime=lerpK(t,K,CP[1].K)[0]}
+const cpause=()=>{CP.forEach(o=>o.v.pause());$('cp').textContent='Reproducir'};
+function cloop(){if(!con||CP[0].v.paused)return;const[a,b]=CP,t=a.v.currentTime;if(t>=a.K.at(-1)-.02||a.v.ended){a.v.currentTime=a.K[0];b.v.currentTime=b.K[0];if(a.v.ended)a.v.play().catch(()=>{});if(b.v.ended||b.v.paused)b.v.play().catch(()=>{})}else if(!a.v.seeking&&!b.v.seeking){const[g2,s]=lerpK(t,a.K,b.K),e=g2-b.v.currentTime;if(Math.abs(e)>.3)b.v.currentTime=g2;else{const q=clamp(cspd*s*(1+e*4),.0625,8);if(Math.abs(b.v.playbackRate-q)>.02)b.v.playbackRate=q;if(b.v.paused)b.v.play().catch(()=>{})}}cboth();requestAnimationFrame(cloop)}
+$('cp').onclick=()=>{if(!cN)return;if(!CP[0].v.paused)return cpause();const t=CP[0].v.currentTime,K=CP[0].K;if(t<K[0]||t>K.at(-1)-.05){CP[0].v.currentTime=K[0];CP[1].v.currentTime=CP[1].K[0]}CP[0].v.playbackRate=cspd;CP[1].v.playbackRate=cspd;Promise.all(CP.map(o=>o.v.play())).then(()=>{$('cp').textContent='Pausar';cloop()}).catch(cpause)};
+$('cq').oninput=e=>cN&&cset(+e.target.value);$('csp').onclick=()=>{cspd={.25:.5,.5:1,1:.25}[cspd];CP[0].v.playbackRate=cspd;$('csp').textContent='Velocidad '+cspd+'×'};
+$('cfs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():$('p4').requestFullscreen()).catch(()=>$('cst').textContent='Aquí no se puede abrir a pantalla completa.')};document.addEventListener('fullscreenchange',()=>$('cfs').textContent=document.fullscreenElement?'Salir':'Pantalla completa');
+const mean=a=>a.reduce((p,q)=>p+q,0)/a.length;
+function stats(o){return withD(o,()=>{const E=EX[ex],Q=D.reps,R=D.R,m=EXM[ex][0];return{prof:mean(Q.map(q=>R[q.m][E.key])),arm:mean(Q.map(q=>Math.max(...R.slice(q.a,q.b+1).map(val)))),est:100*mean(Q.map(q=>str(m,R[ex==='curl'?q.a:q.m]))),t1:mean(Q.map(q=>R[q.m].t-R[q.a].t)),t2:mean(Q.map(q=>R[q.b].t-R[q.m].t))}})}
+function cready(){CP.forEach(o=>{o.D=o.raw?withD(o,compute):null;$('ce'+CP.indexOf(o)).hidden=!!o.raw});cN=0;const ok=CP.every(o=>o.D),bad=CP.findIndex(o=>o.raw&&!o.D?.reps.length);$('cres').hidden=$('cbar').hidden=true;
+ const nm=i=>$('cn'+i).value.trim()||'Clip '+(i+1);
+ if(bad>=0){$('cst').textContent=`En "${nm(bad)}" no encontré repeticiones completas de este ejercicio. Revisa el ejercicio elegido o prueba con otro clip.`;CP.forEach(cdraw);return}
+ if(!ok){$('cst').textContent=CP.some(o=>o.raw)?'Ahora sube el otro clip.':'';CP.forEach(cdraw);return}
+ cN=Math.min(...CP.map(o=>o.D.reps.length));for(const o of CP){let z=0;o.K=o.D.reps.slice(0,cN).flatMap(q=>[q.a,q.m,q.b].map(i=>z=Math.max(z,o.D.R[i].t)))}
+ const[a,b]=CP.map(stats),E=EX[cex],C=cex==='curl',mu=MM[EXM[cex][0]].n,D2=[
+  [{tor:'Inclinación del torso',knee:'Flexión de rodilla',elbA:'Flexión de codo'}[E.key],'prof','°',0,5,'más','menos'],
+  ['Brazo de momento máximo','arm',' cm',0,3,'más','menos'],['Estiramiento: '+mu.toLowerCase(),'est',' %',0,15,'más','menos'],
+  [C?'Subida':'Bajada','t1',' s',1,.25,'más lenta','más rápida'],[C?'Bajada':'Subida','t2',' s',1,.25,'más lenta','más rápida']];
+ $('ch0').textContent=nm(0);$('ch1').textContent=nm(1);
+ $('ctb').innerHTML=D2.map(([n,k,u,d,th,up,dn])=>{const f=b[k]-a[k],same=Math.abs(f)<th;return`<tr><td>${n}</td><td>${fmt(a[k],d)}${u}</td><td>${fmt(b[k],d)}${u}</td><td style="color:${same?'var(--mut)':'var(--or)'}">${same?'Parecido':d?up&&(f>0?up:dn):fmt(Math.abs(f),d)+u+' '+(f>0?up:dn)}</td></tr>`}).join('');
+ const L=D2.filter(q=>Math.abs(b[q[1]]-a[q[1]])>=q[4]),p=b.prof-a.prof,e=b.est-a.est,s=[];if(Math.abs(p)>=5)s.push(`${E.key==='tor'?'inclina el torso':'dobla'} ${fmt(Math.abs(p))}° ${p>0?'más':'menos'}`);if(Math.abs(e)>=15)s.push(`${e>0?'estira':'estira menos'} ${mu==='Isquios'?'los isquios':'el '+mu.toLowerCase()}${e>0?' más':''}`);if(Math.abs(b.t1-a.t1)>=.25)s.push(`${C?'sube':'baja'} ${b.t1>a.t1?'más lento':'más rápido'}`);if(Math.abs(b.t2-a.t2)>=.25)s.push(`${C?'baja':'sube'} ${b.t2>a.t2?'más lento':'más rápido'}`);
+ $('cms').textContent=L.length?(s.length?`En "${nm(1)}" ${s.length>1?s.slice(0,-1).join(', ')+' y '+s.at(-1):s[0]} que en "${nm(0)}".`:'Las diferencias son pequeñas. Mira la tabla.'):'Los dos clips salen muy parecidos.';
+ $('cwn').textContent=Math.abs(CP[0].D.yaw-CP[1].D.yaw)>12?'Ojo: están grabados desde ángulos distintos. Las diferencias pequeñas pueden venir de la cámara.':'Las diferencias pequeñas salen como "Parecido", porque pueden venir del vídeo.';
+ $('cst').textContent=`${cN===1?'1 repetición sincronizada':cN+' repeticiones sincronizadas'}. El segundo clip va al ritmo del primero.`;$('cres').hidden=$('cbar').hidden=false;cset(.0)}
+[0,1].forEach(i=>{$('cf'+i).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||busy)return;const o=CP[i],u=URL.createObjectURL(f),was=o.url,r0=o.raw;busy=true;cancel=false;cpause();o.work=true;$('cres').hidden=$('cbar').hidden=true;$('ccx').hidden=false;$('cst').textContent='Preparando el clip…';o.D=null;let step=0;
+ const op=x=>new Promise((r,j)=>{const t=setTimeout(()=>j(Error('t')),30000);o.v.onloadeddata=()=>{clearTimeout(t);o.v.pause();r()};o.v.onerror=()=>{clearTimeout(t);j(Error('v'))};o.v.src=x;o.v.load();o.v.play().then(()=>o.v.pause()).catch(()=>{})}),dim=()=>{const m=Math.min(1,1280/Math.max(o.v.videoWidth,o.v.videoHeight));o.c.width=Math.round(o.v.videoWidth*m);o.c.height=Math.round(o.v.videoHeight*m)};let msg='';
+ try{await op(u);dim();step=1;$('ce'+i).hidden=true;const d=await detect(o.v,o.x,o.c,p=>$('cst').textContent='Analizando… '+Math.round(p*100)+' %');if(d.filter(q=>q.l&&q.w).length<8)throw Error('nadie');o.raw=d;o.url=u;if(was)URL.revokeObjectURL(was)}
+ catch(x){console.error(x);msg=x.message==='cancel'?'Análisis cancelado.':x.message==='nadie'?'No detecté a una persona entera en ese clip.':step?'El análisis falló a mitad. Prueba con un clip más corto.':'Este navegador no puede abrir ese vídeo. Si es del iPhone, pásalo a MP4.';URL.revokeObjectURL(u);o.raw=r0;if(was)try{await op(was);dim()}catch{}else{o.v.removeAttribute('src');o.x.clearRect(0,0,o.c.width,o.c.height)}}
+ o.work=false;busy=false;$('ccx').hidden=true;cready();if(msg)$('cst').textContent=msg};$('cn'+i).onchange=()=>CP.every(o=>o.D)&&!busy&&cready()});
+$('ccx').onclick=()=>cancel=true;$('cex').onchange=e=>{if(busy){e.target.value=cex;return}cex=e.target.value;cready()};
+const HS=['inicio','ejercicio','maquina','pizarra','comparar'],TT=['','Ejercicio','Máquina','Pizarra','Comparar sesiones'],hn=()=>Math.max(0,HS.indexOf(location.hash.slice(1)));
+const tab=(n,hist=true)=>{if(hist&&hn()!==n)try{history.pushState(null,'','#'+HS[n])}catch{}$('home').hidden=n!==0;$('nav').hidden=n===0;scrollTo(0,0);v.pause();$('mv').pause();$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('p3').hidden=n!==3;$('p4').hidden=n!==4;$('tt').textContent=TT[n];con=n===4;if(!con)cpause();bon=n===3;if(!bon)bv.pause();if(n===3)bstart();else if(n===2)mach();else if(n===1&&D)panel()};
 addEventListener('popstate',()=>tab(hn(),false));$('home').onclick=e=>{const b=e.target.closest('[data-go]');if(b)tab(+b.dataset.go)};$('t0').onclick=()=>tab(0);tab(hn(),false);
-$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
+
 
 $('ov').hidden=true;c.width=720;c.height=560;g.fillStyle='#a9a9a9';g.font='600 30px Inter,system-ui,sans-serif';g.textAlign='center';g.fillText('Sube un clip para empezar',360,290);g.textAlign='start';
 const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),hash=async(p,salt)=>hx(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:200000},await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),256));
