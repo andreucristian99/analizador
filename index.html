@@ -67,7 +67,7 @@ body.cli .pro{display:none!important}
 <button data-go="2"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 50V32L40 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="18" r="11" fill="none" stroke="#ff8a3d" stroke-width="5"/><circle cx="10" cy="32" r="4" fill="#fff"/></svg><b>Analizar una máquina</b><span>Descubre en qué parte del recorrido pesa más.</span></button>
 <button data-go="3"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 48q10-14 18-6t20-8" fill="none" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/><path d="m20 34 4-10L42 6l7 7-18 18z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><b>Pizarra</b><span>Dibuja sobre el clip o la foto de un cliente.</span></button></div>
 <div class="gl"><div><h2 style="font-size:28px;margin-bottom:8px">Cómo funciona</h2>
-<details><summary>Feedback de un ejercicio</summary><div><ol><li>Elige el ejercicio y sube un clip. Con 3 repeticiones basta y se analizan hasta 35 segundos.</li><li>Dale a Reproducir y mira la línea naranja. Cuando se alarga, el músculo trabaja más.</li><li>Activa Modo cliente para enseñarlo sin números, o Dibujar encima para llevarlo a la pizarra.</li></ol></div></details>
+<details><summary>Feedback de un ejercicio</summary><div><ol><li>Elige el ejercicio y sube un clip. Con 3 repeticiones basta y se analizan hasta 35 segundos.</li><li>Dale a Reproducir y mira la línea naranja. Cuando se alarga, el músculo trabaja más. El muñeco te enseña cuánto se estira.</li><li>Activa Modo cliente para enseñarlo sin números, o Dibujar encima para llevarlo a la pizarra.</li></ol></div></details>
 <details><summary>Analizar una máquina</summary><div><ol><li>Elige el tipo de máquina.</li><li>Sube un clip y coloca los puntos que te pide. Si es de placas con polea, apunta lo que marca una báscula.</li><li>Mira la curva: donde está más alta, más pesa.</li></ol></div></details>
 <details><summary>Pizarra</summary><div><ol><li>Sube vídeos o fotos, varios a la vez si quieres.</li><li>Dibuja en pausa o mientras avanza: lápiz, marcador, flechas, círculos y texto.</li><li>Captura fotogramas y guárdalos juntos en una imagen para tu cliente.</li></ol></div></details></div>
 <div><h2 style="font-size:28px;margin-bottom:12px">Glosario</h2><dl>
@@ -75,6 +75,7 @@ body.cli .pro{display:none!important}
 <div><dt>Demanda</dt><dd>Cuánto le exige la carga al músculo en cada punto del recorrido.</dd></div>
 <div><dt>Perfil de resistencia del ejercicio</dt><dd>La curva que muestra dónde cuesta más y dónde menos. Con peso libre la marca la gravedad.</dd></div>
 <div><dt>Perfil de resistencia de la máquina</dt><dd>Lo mismo, pero lo decide el diseño: su palanca, su leva o su biela.</dd></div>
+<div><dt>Músculo estirado</dt><dd>Cuando sus dos extremos están lejos. En el peso muerto rumano, los isquios se estiran al llevar la cadera atrás con la rodilla casi quieta.</dd></div>
 <div><dt>Leva</dt><dd>La pieza por la que pasa el cable o la correa. Si no es redonda, cambia la resistencia durante el recorrido.</dd></div>
 <div><dt>Biela</dt><dd>La barra que une dos ejes, por ejemplo el del agarre y el de los discos.</dd></div></dl></div></div></section>
 <div class="g" id="p1" hidden>
@@ -88,6 +89,7 @@ body.cli .pro{display:none!important}
 <p class="mut" id="yw" style="margin-top:8px"></p><p class="mut" id="st" role="status" style="margin-top:8px"></p></section>
 <section class="side">
 <div><h2>Dónde más trabaja</h2><p class="msg" id="msg"></p></div>
+<div><h2>Cómo se estira el músculo</h2><svg id="an" viewBox="0 0 344 334" role="img" aria-label="Muñeco de perfil con el músculo que se estira" style="height:auto;max-height:380px;cursor:default;background:#0b0b0b;border-radius:12px"></svg><div id="ar" style="margin-top:10px"></div><p style="margin-top:10px" id="at"></p><p class="mut" style="margin-top:6px">Sigue al vídeo. Más rojo, más estirado. 100 % es el tope aproximado del músculo.</p></div>
 <div id="spw"><h2>Reparto de la demanda</h2><div class="split"><i id="sp"></i><i></i></div><div class="ends"><span><b id="sa"></b>Cadera: glúteo e isquios</span><span><b id="sb"></b>Rodilla: cuádriceps</span></div><p class="mut" style="margin-top:6px">En este instante del vídeo. Muévelo y verás cómo cambia.</p></div>
 <div><h2 id="ct">Perfil de resistencia</h2><div class="row pro" id="js" style="margin:0 0 6px"></div>
 <svg id="pf" role="img" aria-label="Perfil de resistencia del ejercicio según el recorrido"></svg><p class="mut" id="pt"></p></div>
@@ -153,12 +155,12 @@ function compute(){
  const H=clamp(+$('hgt').value||175,120,220),k=.491*H/leg;
  const E=EX[ex],pr=(w,i)=>E.side?w[i+o]:mid(w,i,i+1);
  const R=W.map((w,i)=>{const h=mid(w,23,24),s=mid(w,11,12),b=E.load==='back'?s:pr(w,15),lum=h.map((x,j)=>x+.2*(s[j]-x)),d=s.map((x,j)=>x-h[j]),B=sg(b);
-  return{t:F[i].t,l:L[i],hip:(B-sg(h))*k,lum:(B-sg(lum))*k,kneS:(B-sg(mid(w,25,26)))*k,kne:Math.max(0,(sg(mid(w,25,26))-B)*k),elb:Math.abs(B-sg(pr(w,13)))*k,sho:Math.abs(B-sg(pr(w,11)))*k,tor:Math.atan2(Math.abs(sg(d)),-d[1])*180/Math.PI,knee:180-ang(w[23+o],w[25+o],w[27+o]),elbA:180-ang(w[11+o],w[13+o],w[15+o])}});
+  return{t:F[i].t,l:L[i],hip:(B-sg(h))*k,lum:(B-sg(lum))*k,kneS:(B-sg(mid(w,25,26)))*k,kne:Math.max(0,(sg(mid(w,25,26))-B)*k),elb:Math.abs(B-sg(pr(w,13)))*k,sho:Math.abs(B-sg(pr(w,11)))*k,tor:Math.atan2(Math.abs(sg(d)),-d[1])*180/Math.PI,knee:180-ang(w[23+o],w[25+o],w[27+o]),elbA:180-ang(w[11+o],w[13+o],w[15+o]),...(()=>{const g=(a,b)=>Math.atan2(-(b[1]-a[1]),sg(b)-sg(a))*180/Math.PI,K=mid(w,25,26),A=mid(w,27,28),wrp=x=>x>150?x-360:x,aT=g(K,h),t2=g(h,s);return{aS:g(A,K),aT,tor2:t2,aU:wrp(g(w[11+o],w[13+o])),aF:wrp(g(w[13+o],w[15+o])),hf:Math.max(0,aT-t2)}})()}});
  const lo=pct(R.map(r=>r[E.key]),.05),hi=pct(R.map(r=>r[E.key]),.95),rg=Math.max(hi-lo,1);
  R.forEach(r=>r.p=clamp((r[E.key]-lo)/rg,0,1));
  // Repeticiones: subir por encima del 65 % del recorrido y volver por debajo del 35 %
  const reps=[];let st=null;R.forEach((r,i)=>{if(st===null&&r.p>.65)st=i;else if(st!==null&&r.p<.35){let a=st,b=i;while(a>0&&R[a].p>.12)a--;while(b<R.length-1&&R[b].p>.12)b++;let m=st;for(let j=st;j<=i;j++)if(R[j][E.key]>R[m][E.key])m=j;reps.push({a,b,m});st=null}});
- return{R,o,reps:rg>=20?reps:[],yaw:Math.atan2(Math.abs(fz),Math.abs(fx))*180/Math.PI,W:F.length/raw.length}}
+ return{R,o,left:med(L.map(l=>l[31][0]+l[32][0]-l[29][0]-l[30][0]))<0,reps:rg>=20?reps:[],yaw:Math.atan2(Math.abs(fz),Math.abs(fx))*180/Math.PI,W:F.length/raw.length}}
 const val=r=>r[joint];
 function at(t){const R=D.R;let i=R.findIndex(r=>r.t>=t);if(i<0)i=R.length-1;if(i===0)return R[0];const a=R[i-1],b=R[i],u=clamp((t-a.t)/(b.t-a.t),0,1),m=(x,y)=>x+(y-x)*u;const q={t,l:a.l.map((p,j)=>p.map((x,k)=>m(x,b.l[j][k])))};for(const k in a)if(k!=='t'&&k!=='l')q[k]=m(a[k],b[k]);return q}
 const inr=()=>D.reps.length?D.R.filter((_,i)=>D.reps.some(q=>i>=q.a&&i<=q.b)):D.R;
@@ -180,6 +182,7 @@ function draw(){
  if(tx){g.font=(cli?40:42)*u+'px "Bebas Neue",Impact,sans-serif';const tw=g.measureText(tx).width,x=clamp((J[0]+B[0])/2-tw/2,16*u,w-tw-28*u),y=cli?h*.07:J[1]-86*u;g.fillStyle=hot?'#ff8a3d':'#000c';g.fillRect(x-12*u,y-46*u,tw+24*u,60*u);g.fillStyle=hot?'#000':'#fff';g.fillText(tx,x,y)}
  $('arm').textContent=fmt(val(r));$('tor').textContent=fmt(r.tor)+'°';$('knee').textContent=fmt(Math.max(0,ex==='curl'?r.elbA:r.knee))+'°';
  {const a=Math.max(0,r.hip),b=r.kne,t=a+b,x=t>3?a/t*100:50;$('sp').style.width=x+'%';$('sa').textContent=t>3?fmt(x)+' %':'–';$('sb').textContent=t>3?fmt(100-x)+' %':'–'}
+ anat(r);
  {const d=$('pc');if(d&&PX){d.setAttribute('cx',PX(r.p));d.setAttribute('cy',PY(clamp(q,0,1.05)))}}
  if(document.activeElement!==$('seek')||!v.paused)$('seek').value=v.currentTime/(v.duration||1);
  const cu=$('cur');if(cu){const x=X(v.currentTime);cu.setAttribute('x1',x);cu.setAttribute('x2',x)}
@@ -200,11 +203,49 @@ function chart(){
  let seg=[];const fl=()=>{if(seg.length>1)o+=`<polyline fill="none" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="${seg.map(pt).join(' ')}"/>`;seg=[]};D.R.forEach(r=>val(r)>=.85*mx?seg.push(r):fl());fl();
  D.reps.forEach((q,i)=>o+=`<text x="${X(D.R[q.m].t)}" y="${h-4}" fill="#a9a9a9" font-size="13" text-anchor="middle">Rep ${i+1}</text>`);
  s.innerHTML=o+`<line id="cur" y1="8" y2="${h-22}" stroke="#fff" stroke-width="2"/>`}
+// ---------- Anatomía: muñeco de perfil que copia los ángulos del vídeo
+// Isquio: cruza cadera (brazo ~62 mm) y rodilla (~34 mm). El resto, una articulación. 100 % = tope aproximado de cada músculo
+const RD=Math.PI/180,MM={ham:{n:'Isquios',f:r=>(62*r.hf-34*r.knee)/(62*90)},glu:{n:'Glúteo',f:r=>r.hf/120},qua:{n:'Cuádriceps',f:r=>r.knee/140},bic:{n:'Bíceps',f:r=>1-r.elbA/145}},EXM={rdl:['ham','glu'],dl:['ham','glu','qua'],sq:['qua','glu','ham'],curl:['bic']};
+const str=(m,r)=>clamp(MM[m].f(r),0,1),mixc=t=>{const a=[84,84,94],b=[229,72,77],u=clamp(t*1.25,0,1);return`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*u))})`};
+const spl=(P,z)=>{let d='M'+P[0].map(n=>n.toFixed(1));const n=P.length,q=i=>z?P[(i+n)%n]:P[clamp(i,0,n-1)];for(let i=0;i<(z?n:n-1);i++){const a=q(i-1),b=q(i),c=q(i+1),e=q(i+2);d+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(n=>n.toFixed(1))}return d+(z?'Z':'')};
+function anat(r){const H=300,L={sh:.246*H,th:.245*H,tr:.285*H,ua:.18*H,fa:.15*H},dir=a=>[Math.cos(a*RD),-Math.sin(a*RD)],add=(p,d,k)=>[p[0]+d[0]*k,p[1]+d[1]*k];
+ const an=[138,318],kn=add(an,dir(r.aS),L.sh),hp=add(kn,dir(r.aT),L.th),sd=add(hp,dir(r.tor2),L.tr),el=add(sd,dir(r.aU),L.ua),wr=add(el,dir(r.aF),L.fa);
+ // punto a t del segmento A→B, desplazado v hacia delante (+) o atrás (−); s: signo de "delante"
+ const at2=(A,B,t,v,s=1)=>{const l=Math.hypot(B[0]-A[0],B[1]-A[1]),u=[(B[0]-A[0])/l,(B[1]-A[1])/l];return[A[0]+(B[0]-A[0])*t-u[1]*v*s,A[1]+(B[1]-A[1])*t+u[0]*v*s]};
+ const limb=(A,B,F,K,s,c='#36363C')=>`<path d="${spl([...F.map(q=>at2(A,B,q[0],q[1],s)),...K.slice().reverse().map(q=>at2(A,B,q[0],-q[1],s))],1)}" fill="${c}" stroke="#1b1b1f" stroke-width="1.4"/>`;
+ // músculo: cinta entre puntos, más fina cuanto más larga
+ const musc=(P,w,t,id)=>{const N=16,Q=[];for(let i=0;i<=N;i++){const x=i/N*(P.length-1),k=Math.min(P.length-2,Math.floor(x)),f=x-k,g=j=>P[clamp(j,0,P.length-1)],a=g(k-1),b=g(k),c=g(k+1),e=g(k+2);Q.push([0,1].map(d=>.5*(2*b[d]+(c[d]-a[d])*f+(2*a[d]-5*b[d]+4*c[d]-e[d])*f*f+(3*b[d]-a[d]-3*c[d]+e[d])*f**3)))}
+  const W=w*(1.18-.42*t),off=k=>Q.map((q,i)=>{const a=Q[Math.max(0,i-1)],b=Q[Math.min(N,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,z=W*(.16+.84*Math.sin(Math.PI*i/N)**.75)*k;return[q[0]-(b[1]-a[1])/l*z,q[1]+(b[0]-a[0])/l*z]});
+  return`<g data-m="${id}"><path d="${spl([...off(1),...off(-1).reverse()],1)}" fill="${mixc(t)}" stroke="#1b1b1f" stroke-width="1.4"/>${[-.5,0,.5].map(k=>`<path d="${spl(off(k))}" fill="none" stroke="#0005" stroke-width="1"/>`).join('')}</g>`};
+ const M=EXM[ex],S={};for(const m of M)S[m]=str(m,r);
+ // delante = +x con el segmento hacia arriba
+ const pel=(t,v)=>at2(hp,sd,t,v),thg=(t,v)=>at2(kn,hp,t,v),shk=(t,v)=>at2(an,kn,t,v),arm=(t,v)=>at2(el,sd,t,v),fore=(t,v)=>at2(wr,el,t,v);
+ const head=add(sd,dir(clamp(r.tor2+8,0,100)),.115*H),hd=EX[ex].load==='hand'?wr:add(sd,dir(r.tor2+90),13);
+ const plate=o=>`<circle cx="${hd[0]}" cy="${hd[1]}" r="${ex==='curl'?17:44}" fill="#202024" fill-opacity="${o}" stroke="#77777f" stroke-width="3"/><circle cx="${hd[0]}" cy="${hd[1]}" r="5" fill="#c9c9d0"/>`;
+ const bk=k=>{const a=pel(0,-1),b=thg(1,-1),d=[a[0]+b[0]-2*hp[0],a[1]+b[1]-2*hp[1]],l=Math.hypot(...d)||1;return[hp[0]+d[0]/l*k,hp[1]+d[1]/l*k]},bc0=bk(9);
+ let o='<path d="M14 327H330" stroke="#3a3a3a" stroke-width="3" stroke-linecap="round"/>'+plate(.55);
+ o+=`<path d="${spl([[an[0]-13,an[1]+7],[an[0]-9,an[1]-7],[an[0]+8,an[1]-7],[an[0]+30,an[1]+1],[an[0]+36,an[1]+7],[an[0]+10,an[1]+8]],1)}" fill="#36363C" stroke="#1b1b1f" stroke-width="1.4"/>`;
+ o+=limb(an,kn,[[0,6],[.3,8],[.7,10],[1,11]],[[0,7],[.3,10],[.68,17],[1,11]]);
+ o+=limb(kn,hp,[[0,12],[.3,17],[.7,20],[1,18]],[[0,11],[.3,14],[.7,19],[1,22]]);
+ o+=limb(hp,sd,[[-.08,14],[.15,20],[.45,19],[.75,23],[.97,14]],[[-.08,20],[.12,24],[.42,14],[.78,20],[1,12]]);
+ o+=`<circle cx="${bc0[0]}" cy="${bc0[1]}" r="19" fill="#36363C"/>`;
+ o+=`<path d="M${sd}L${head}" stroke="#36363C" stroke-width="19" stroke-linecap="round"/><ellipse cx="${head[0]}" cy="${head[1]}" rx="17" ry="21" transform="rotate(${90-clamp(r.tor2+8,0,100)} ${head})" fill="#48484E" stroke="#1b1b1f" stroke-width="1.4"/>`;
+ if(M.includes('ham'))o+=musc([pel(-.05,-15),thg(.72,-15),thg(.35,-13),shk(.9,-10)],11,S.ham,'ham');
+ if(M.includes('qua'))o+=musc([thg(.95,12),thg(.6,15),thg(.2,12),at2(an,kn,1,11),shk(.86,8)],10,S.qua,'qua');
+ if(M.includes('glu'))o+=musc([pel(.26,-9),pel(.12,-19),bk(23),thg(.84,-17),thg(.6,-7)],13,S.glu,'glu');
+ o+=`<circle cx="${kn[0]}" cy="${kn[1]}" r="4.5" fill="#c9c9d0"/><circle cx="${hp[0]}" cy="${hp[1]}" r="4.5" fill="#c9c9d0"/>`;
+ o+=limb(el,sd,[[0,7],[.5,9],[.95,12]],[[0,8],[.5,10],[.95,13]],1,'#434349')+limb(wr,el,[[0,5],[.6,8],[1,8]],[[0,5],[.6,8],[1,8]],1,'#434349')+`<circle cx="${wr[0]}" cy="${wr[1]}" r="8" fill="#48484E" stroke="#1b1b1f"/>`;
+ if(M.includes('bic'))o+=musc([arm(1,8),arm(.6,9),arm(.25,8),fore(.82,4)],9,S.bic,'bic');
+ $('an').innerHTML=D?.left?`<g transform="translate(344) scale(-1 1)">${o}</g>`:o;for(const m of M){const b=$('am-'+m);if(b){b.style.width=Math.max(3,S[m]*100)+'%';b.style.background=mixc(S[m]);$('ap-'+m).textContent=fmt(S[m]*100)+' %'}}}
+window.__anat=anat;
+function anatPanel(){const M=EXM[ex],S=inr(),av=(m,a,b)=>{const x=S.filter(r=>r.p>=a&&r.p<=b).map(r=>str(m,r));return x.length?x.reduce((p,q)=>p+q,0)/x.length:0},C=ex==='curl';
+ $('ar').innerHTML=M.map(m=>`<div class="bar" style="grid-template-columns:6em 1fr 3.4em"><span>${MM[m].n}</span><span style="background:#222;border-radius:4px"><i id="am-${m}"></i></span><b id="ap-${m}"></b></div>`).join('');
+ $('at').textContent=M.map(m=>{const a=av(m,0,.12)*100,b=av(m,.88,1)*100,d=b-a,N=MM[m].n,pl=m==='ham';if(Math.abs(d)<12)return`${N}: casi no ${pl?'cambian':'cambia'} de largo.`+(pl&&ex==='sq'?' Al bajar se estiran por la cadera y se acortan por la rodilla.':'');return`${N}: ${pl?'pasan':'pasa'} del ${fmt(a)} % al ${fmt(b)} % ${C?'al subir':'al bajar'}, así que ${pl?'se ':'se '}${d>0?(pl?'estiran':'estira'):(pl?'acortan':'acorta')}.`}).join(' ')}
 const where=(pts,th=.85)=>{const b=pts.reduce((a,c)=>c[1]>a[1]?c:a)[0],lo=Math.min(...pts.map(p=>p[1]));return lo>=th?'flat':b<.34?0:b<.67?1:2};
 function panel(){document.body.classList.remove('nod');
  const E=EX[ex],pk=peak(),mx=val(pk),R=D.R,z=joint,P=exProf(),wh=where(P.pts);
  $('js').innerHTML=E.J.map(j=>`<button data-j="${j}" aria-pressed="${j===joint}">${NM[j]}</button>`).join('');
- $('spw').hidden=!E.J.includes('kne');$('kl').textContent=ex==='curl'?'flexión de codo':'flexión de rodilla';
+ $('spw').hidden=!E.J.includes('kne');anatPanel();$('kl').textContent=ex==='curl'?'flexión de codo':'flexión de rodilla';
  const W=E.ends,pl=wh==='flat'?'casi igual en todo el recorrido':wh===1?'a mitad del recorrido':ex==='curl'?(wh?'con el brazo flexionado':'con el brazo estirado'):wh?'abajo':'arriba';
  $('msg').textContent=mx<4?(z==='kne'?'En este ejercicio la carga casi no le exige al cuádriceps: la línea de la barra pasa por la rodilla o por delante.':'Aquí la carga casi no tiene brazo de momento.'):`${MU[z]} ${z==='hip'||z==='lum'?'trabajan':'trabaja'} más ${pl}.`+(wh==='flat'?'':` Ahí la carga queda más lejos ${({hip:'de la cadera',kne:'de la rodilla',lum:'de la espalda baja',elb:'del codo',sho:'del hombro'})[z]}.`);
  const pp=mx<4?[]:P.pts,xy=prof('pf',pp,W,mx<4?null:'pc',z==='kne'?'#62c6ff':'#ff8a3d');[PX,PY]=xy||[null,null];
