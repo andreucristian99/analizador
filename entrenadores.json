@@ -16,5 +16,17 @@
   "nombre": "Brian",
   "sal": "63971c09a701e1d30da7f9f9",
   "clave": "a9ce88048317536463dfd9fcf2652d1600c407eef1be5d8c1d578786c51e5888"
+ },
+ {
+  "id": "alvaro",
+  "nombre": "Alvaro",
+  "sal": "656bb056c6deb560d2ef56e3",
+  "clave": "6f0ba3b430593b898c23342f05737025aed8d60cec9e2780c036eb30ea81b385"
+ },
+ {
+  "id": "adolfo",
+  "nombre": "Adolfo",
+  "sal": "5d73b2fa1d382fec6f0df2a1",
+  "clave": "72a71707a94e0fd806ca85fd3cd34d7facc4a1f10b655291ddd2a0f87d90544a"
  }
 ]
