@@ -34,7 +34,10 @@ svg{display:block;width:100%;height:190px;touch-action:pan-y;cursor:pointer}
 label.f{display:grid;gap:4px;font-size:14px;color:var(--mut);flex:1 1 110px}label.f input{width:100%;font-size:16px}
 .bar{display:grid;grid-template-columns:5.5em 1fr 4em;gap:10px;align-items:center;margin-top:8px;font-size:15px}
 .bar i{display:block;height:20px;border-radius:4px;background:#555}.bar.top i{background:var(--or)}.bar b{text-align:right}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;max-width:560px}nav button{min-height:50px;font-size:17px;padding:0 6px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px;max-width:640px}
+#home{display:grid;gap:28px;max-width:980px}#home h2{font-size:clamp(34px,6vw,52px);margin:0}#home h3{font-size:18px;margin:0 0 4px}.cards{display:grid;gap:12px}@media(min-width:760px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cards button{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;text-align:left;justify-content:start;align-content:start;padding:18px;border-radius:14px;font-weight:400;color:var(--mut);line-height:1.45}.cards svg{width:56px;height:56px;grid-row:span 2;cursor:pointer}.cards b{font-size:19px;color:#fff;align-self:end}@media(min-width:760px){.cards button{grid-template-columns:1fr}.cards svg{grid-row:auto;margin-bottom:6px}}.cards button:hover{border-color:var(--or)}
+.gl{display:grid;gap:18px}.gl ol{padding-left:1.3em}.gl dl{margin:0;display:grid;gap:14px}.gl dt{font-weight:600}.gl dd{margin:0;color:var(--mut)}nav button{min-height:50px;font-size:clamp(14px,3.9vw,17px);padding:0 4px}
 .bd{display:grid;gap:14px}.bd:fullscreen{background:#000;padding:14px 20px;overflow:auto;align-content:start}.bd .row{margin:0}
 @media(min-width:760px){.bd{grid-template-columns:210px minmax(0,1fr);align-items:start}.bd .wide{grid-column:1/-1}#bt{display:grid;grid-template-columns:1fr 1fr}}
 .tools{display:grid;gap:16px}.sw{width:44px;padding:0}.sw i{width:24px;height:24px;border-radius:50%;display:block}.sw[aria-pressed=true]{background:var(--pan);outline:2px solid #fff}
@@ -57,8 +60,24 @@ body.cli .pro{display:none!important}
 <form id="gate" hidden><h1>Analizador de ejercicios</h1><p>Escribe tu PIN de entrenador</p><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="PIN"><button class="pri">Entrar</button><p id="ge" role="alert" style="min-height:1.5em"></p></form>
 <main id="app" hidden>
 <header><h1>Analizador de ejercicios</h1><div id="who"><span id="wn"></span><button id="bye">Salir</button></div></header>
-<nav aria-label="Apartados"><button id="t1" aria-pressed="true">Ejercicio</button><button id="t2" aria-pressed="false">Máquina</button><button id="t3" aria-pressed="false">Pizarra</button></nav>
-<div class="g" id="p1">
+<nav aria-label="Apartados" id="nav" hidden><button id="t0">Inicio</button><button id="t1" aria-pressed="true">Ejercicio</button><button id="t2" aria-pressed="false">Máquina</button><button id="t3" aria-pressed="false">Pizarra</button></nav>
+<section id="home"><div><h2 id="hi">Bienvenido, entrenador</h2><p class="msg">¿Qué quieres hacer?</p></div>
+<div class="cards">
+<button data-go="1"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M14 10 42 25 24 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 25H42" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="25" r="5" fill="#ff8a3d"/></svg><b>Feedback de un ejercicio</b><span>Sube un clip y mira dónde trabaja más el músculo.</span></button>
+<button data-go="2"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 50V32L40 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="18" r="11" fill="none" stroke="#ff8a3d" stroke-width="5"/><circle cx="10" cy="32" r="4" fill="#fff"/></svg><b>Analizar una máquina</b><span>Descubre en qué parte del recorrido pesa más.</span></button>
+<button data-go="3"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 48q10-14 18-6t20-8" fill="none" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/><path d="m20 34 4-10L42 6l7 7-18 18z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><b>Pizarra</b><span>Dibuja sobre el clip o la foto de un cliente.</span></button></div>
+<div class="gl"><div><h2 style="font-size:28px;margin-bottom:8px">Cómo funciona</h2>
+<details><summary>Feedback de un ejercicio</summary><div><ol><li>Elige el ejercicio y sube un clip. Con 3 repeticiones basta y se analizan hasta 35 segundos.</li><li>Dale a Reproducir y mira la línea naranja. Cuando se alarga, el músculo trabaja más.</li><li>Activa Modo cliente para enseñarlo sin números, o Dibujar encima para llevarlo a la pizarra.</li></ol></div></details>
+<details><summary>Analizar una máquina</summary><div><ol><li>Elige el tipo de máquina.</li><li>Sube un clip y coloca los puntos que te pide. Si es de placas con polea, apunta lo que marca una báscula.</li><li>Mira la curva: donde está más alta, más pesa.</li></ol></div></details>
+<details><summary>Pizarra</summary><div><ol><li>Sube vídeos o fotos, varios a la vez si quieres.</li><li>Dibuja en pausa o mientras avanza: lápiz, marcador, flechas, círculos y texto.</li><li>Captura fotogramas y guárdalos juntos en una imagen para tu cliente.</li></ol></div></details></div>
+<div><h2 style="font-size:28px;margin-bottom:12px">Glosario</h2><dl>
+<div><dt>Brazo de momento</dt><dd>La distancia en horizontal entre la articulación y la línea vertical que pasa por la carga. Más distancia, más trabaja el músculo con los mismos kilos.</dd></div>
+<div><dt>Demanda</dt><dd>Cuánto le exige la carga al músculo en cada punto del recorrido.</dd></div>
+<div><dt>Perfil de resistencia del ejercicio</dt><dd>La curva que muestra dónde cuesta más y dónde menos. Con peso libre la marca la gravedad.</dd></div>
+<div><dt>Perfil de resistencia de la máquina</dt><dd>Lo mismo, pero lo decide el diseño: su palanca, su leva o su biela.</dd></div>
+<div><dt>Leva</dt><dd>La pieza por la que pasa el cable o la correa. Si no es redonda, cambia la resistencia durante el recorrido.</dd></div>
+<div><dt>Biela</dt><dd>La barra que une dos ejes, por ejemplo el del agarre y el de los discos.</dd></div></dl></div></div></section>
+<div class="g" id="p1" hidden>
 <section>
 <div class="row" style="margin:0 0 12px"><div style="flex:1 1 170px"><select id="ex" aria-label="Ejercicio"></select></div><label class="btn pri">Subir clip<input class="vh" id="file" type="file" accept="video/*"></label></div>
 <p class="mut" id="sub" style="margin-bottom:10px">Con 3 repeticiones basta: se analizan hasta 35 segundos.</p>
@@ -357,12 +376,14 @@ addEventListener('keydown',e=>{if(!bon||/^(INPUT|SELECT|TEXTAREA)$/.test(e.targe
 setT('pen');setC(col);
 function bstart(){if(bopen)return;bopen=true;$('bvid').hidden=$('bcap').hidden=true;say3('Sube un vídeo o una foto para empezar.')}
 $('todraw').onclick=async()=>{if(!D)return;v.pause();draw();const i=addImg(c,c.width,c.height);bopen=true;tab(3);await open3(i);say3('Fotograma del análisis listo para dibujar.')};
-const tab=n=>{v.pause();$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('p3').hidden=n!==3;$('t3').setAttribute('aria-pressed',n===3);bon=n===3;if(!bon)bv.pause();$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);if(n===3)bstart();else if(n===2)mach();else if(D)panel()};
+const HS=['inicio','ejercicio','maquina','pizarra'],hn=()=>Math.max(0,HS.indexOf(location.hash.slice(1)));
+const tab=(n,hist=true)=>{if(hist&&hn()!==n)try{history.pushState(null,'','#'+HS[n])}catch{}$('home').hidden=n!==0;$('nav').hidden=n===0;scrollTo(0,0);v.pause();$('mv').pause();$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('p3').hidden=n!==3;$('t3').setAttribute('aria-pressed',n===3);bon=n===3;if(!bon)bv.pause();$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);if(n===3)bstart();else if(n===2)mach();else if(n===1&&D)panel()};
+addEventListener('popstate',()=>tab(hn(),false));$('home').onclick=e=>{const b=e.target.closest('[data-go]');if(b)tab(+b.dataset.go)};$('t0').onclick=()=>tab(0);tab(hn(),false);
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
 
 $('ov').hidden=true;c.width=720;c.height=560;g.fillStyle='#a9a9a9';g.font='600 30px Inter,system-ui,sans-serif';g.textAlign='center';g.fillText('Sube un clip para empezar',360,290);g.textAlign='start';
 const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),hash=async(p,salt)=>hx(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:200000},await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),256));
-const enter=t=>{hk='h-'+t.id;$('wn').textContent='Hola, '+t.nombre;$('gate').hidden=true;$('app').hidden=false;try{const h=localStorage.getItem(hk);if(h)$('hgt').value=h}catch{}};
+const enter=t=>{hk='h-'+t.id;$('wn').textContent=t.nombre;$('hi').textContent='Bienvenido, '+t.nombre;$('gate').hidden=true;$('app').hidden=false;try{const h=localStorage.getItem(hk);if(h)$('hgt').value=h}catch{}};
 const list=fetch('entrenadores.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 list.then(L=>{let k=null;try{k=JSON.parse(localStorage.getItem('yo'))}catch{}const t=k&&L.find(q=>q.id===k.id&&q.clave===k.clave);if(t)enter(t);else{$('gate').hidden=false;$('pin').focus()}}).catch(()=>{$('gate').hidden=false;$('ge').textContent='No hay conexión. Recarga la página.'});
 $('gate').onsubmit=async e=>{e.preventDefault();const p=$('pin').value.trim();if(!p)return;$('ge').textContent='Comprobando…';try{for(const t of await list)if(await hash(p,t.sal)===t.clave){try{localStorage.setItem('yo',JSON.stringify({id:t.id,clave:t.clave}))}catch{}$('ge').textContent='';$('pin').value='';enter(t);return}$('ge').textContent='PIN incorrecto. Prueba otra vez.';$('pin').select()}catch{$('ge').textContent='No pude comprobarlo. Recarga la página.'}};
